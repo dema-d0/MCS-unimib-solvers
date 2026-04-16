@@ -7,14 +7,14 @@
 
 using namespace std;
 
-const Eigen::MatrixXd* getMatrix() {
+const Eigen::MatrixXd getMatrix() {
 
     ifstream inputMatrix;
     int m, n, l;
 
-    inputMatrix.open("spa1.mtx");
+    inputMatrix.open("dati/vem1.mtx");
 
-    Eigen::MatrixXd *mat_pointer = nullptr;
+    Eigen::MatrixXd mat(0, 0);
 
     if(inputMatrix.is_open()){
 
@@ -24,8 +24,7 @@ const Eigen::MatrixXd* getMatrix() {
 
         inputMatrix >> m >> n >> l;
 
-        Eigen::MatrixXd mat(m, n);
-        *mat_pointer = mat;
+        mat = Eigen::MatrixXd(m, n);
 
         for (int entry = 0; entry < l; entry++){    // scorre tutte le entrate specificate
     	    int i, j;
@@ -35,8 +34,8 @@ const Eigen::MatrixXd* getMatrix() {
         }
 
         inputMatrix.close();
-        return mat_pointer;
+        
     }
 
-    return nullptr;    // provvisorio, sarebbe opportuno fare gestione errori in lettura
+    return mat;    // provvisorio, sarebbe opportuno fare gestione errori in lettura
 }
