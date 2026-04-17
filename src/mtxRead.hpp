@@ -4,15 +4,19 @@
 
 #include <fstream>
 #include <Eigen/Sparse>
+#include <string>
 
 using namespace std;
 
-const Eigen::MatrixXd getMatrix() {
+// TODO: funzione prende in input un file
+// Ne consegue controllo sul tipo
+
+const Eigen::MatrixXd getMatrix(string filePath) {
 
     ifstream inputMatrix;
     int m, n, l;
 
-    inputMatrix.open("dati/vem1.mtx");
+    inputMatrix.open(filePath);
 
     Eigen::MatrixXd mat(0, 0);
 

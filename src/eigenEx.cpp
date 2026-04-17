@@ -3,12 +3,14 @@
 
 using namespace std;
 
+// NOTA: lettura dei valori "approssima".
+// È corretto o i valori nelle matrici devono essere precisi???
+
 int main(){
 
-    const Eigen::MatrixXd m = getMatrix();  
+    const Eigen::MatrixXd m = getMatrix("dati/vem2.mtx");  
 
-
-    cout << "Primo elemento della matrice: " << m(0,0) << endl;   // controllare prima entrata nel file che si usa
+    cout << "Primo elemento della matrice: " << m(143, 91) << endl;   // controllare prima entrata nel file che si usa
     // o beh, qualsiasi altra entrata nel file
 
     /*
