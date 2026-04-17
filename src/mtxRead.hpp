@@ -1,3 +1,4 @@
+// TODO: nome migliore per il file - probabilmente utils - (e cambiare locazione dentro repo?)
 #ifndef MTX_READ
 #define MTX_READ
 #endif
@@ -8,9 +9,18 @@
 
 using namespace std;
 
-// TODO: funzione prende in input un file
-// Ne consegue controllo sul tipo
+/**
+ * @brief Funzionalità di supporto
+ */
 
+// TODO: controllo sul tipo di file dato?
+// TODO: matrici generiche o direttamente sparse? Nel secondo caso, cosa succederebbe se gli venisse dato contenuto "non sparso"?
+// (Seconda domanda forse paranoica)
+
+/**
+ * @param filePath stringa corrispondente alla posizione di un file
+ * @return una matrice sparsa di valori double
+ */
 const Eigen::MatrixXd getMatrix(string filePath) {
 
     ifstream inputMatrix;
@@ -43,3 +53,21 @@ const Eigen::MatrixXd getMatrix(string filePath) {
 
     return mat;    // provvisorio, sarebbe opportuno fare gestione errori in lettura
 }
+
+
+/**
+ * @param n dimensione del vettore
+ * @return un vettore di dimensione n contenente solo 1
+ */
+const Eigen::VectorXd exactSolution(unsigned int n){
+
+    Eigen::VectorXd v(n);
+
+    for(unsigned int i = 0; i < n; ++i)
+        v(i) = 1;
+
+    return v;
+}
+
+
+
