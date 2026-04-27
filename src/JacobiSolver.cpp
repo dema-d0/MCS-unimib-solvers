@@ -1,27 +1,33 @@
 #include "JacobiSolver.h"
-#include <chrono>
+#include <chrono>           // tempo di esecuzione
 
+// aggiorna x usando solo la diagonale di A
 SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
                                   const Eigen::VectorXd&             b) const
-{
-    const int n = static_cast<int>(b.size());
-    x = Eigen::VectorXd::Zero(n);
-
-    // Precompute D^{-1} (diagonal of A is strictly positive for SPD matrices)
+{ // const, non modifica lo stato interno dell'oggetto
+   
+    const int n = static_cast<int>(b.size()); // dimensione del vettore b (e quindi di x)
+    // x = Eigen::VectorXd::Zero(n);
+    // Se x non ha la dimensione giusta, ridimensionala e inizializza a zero
+    if (x.size() != n) {
+        x = Eigen::VectorXd::Zero(n);
+    }
+    // Inverso della diagonale di A elemento x elemento
+    // usa op. typesafe di Eigen cwiseInverse()
     const Eigen::VectorXd inv_diag = A.diagonal().cwiseInverse();
 
-    const double b_norm = b.norm();
+    const double b_norm = b.norm(); // norma di b per il criterio di convergenza
+    SolverResult result;            // inizializzo a default struct risultato
+    int iter = 0;                   // inizializzo contatore iterazioni
 
-    SolverResult result;
-    int iter = 0;
-
+    // tempo di inizio esecuzione
     const auto t_start = std::chrono::high_resolution_clock::now();
 
     while (true) {
-        // Compute residual r^(k) = b - A x^(k)
+        // Computa il residual r^(k) = b - A x^(k)
         const Eigen::VectorXd r = b - A * x;
 
-        // Check stopping criterion: ||r|| / ||b|| < tol
+        // check criterio di convergenza: ||r|| / ||b|| < tol
         if (r.norm() / b_norm < tol_) {
             result.converged  = true;
             result.iterations = iter;
@@ -40,7 +46,9 @@ SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
         ++iter;
     }
 
+    / tempo di fine esecuzione
     const auto t_end = std::chrono::high_resolution_clock::now();
+    // calcolo tempo di esecuzione = fine-inzio
     result.execution_seconds =
         std::chrono::duration<double>(t_end - t_start).count();
 
