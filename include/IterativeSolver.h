@@ -3,6 +3,7 @@
 #include <string>
 #include <Eigen/Sparse>
 #include "SolverResult.h"
+#include "utils.hpp"
 
 /**
     @brief Classe astratta interfaccia per tutti i solver iterativi
@@ -29,8 +30,7 @@ public:
      * @return struct SolverResult con i risultati (convergenza, iterazioni, tempo di esecuzione, errore relativo)
     */
     virtual SolverResult solve(const Eigen::SparseMatrix<double>& A,
-                               const Eigen::VectorXd&             b,
-                               Eigen::VectorXd&                   x) const = 0;
+                               const Eigen::VectorXd&             b) const = 0;
     
     /**
      * @brief Restituisce il nome del solver

@@ -1,3 +1,7 @@
+#ifndef TRIANG
+#define TRIANG
+#endif
+
 #include <Eigen/Sparse>
 
 /**

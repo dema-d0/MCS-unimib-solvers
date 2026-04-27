@@ -2,8 +2,7 @@
 #include <chrono>
 
 SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
-                                  const Eigen::VectorXd&             b,
-                                  Eigen::VectorXd&                   x) const
+                                  const Eigen::VectorXd&             b) const
 {
     const int n = static_cast<int>(b.size());
     x = Eigen::VectorXd::Zero(n);
@@ -42,7 +41,7 @@ SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
     }
 
     const auto t_end = std::chrono::high_resolution_clock::now();
-    result.elapsed_seconds =
+    result.execution_seconds =
         std::chrono::duration<double>(t_end - t_start).count();
 
     return result;

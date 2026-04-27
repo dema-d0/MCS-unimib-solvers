@@ -19,8 +19,7 @@ public:
 
     // override del metodo solve: implementa l'algoritmo di Jacobi
     SolverResult solve(const Eigen::SparseMatrix<double>& A,
-                       const Eigen::VectorXd&             b,
-                       Eigen::VectorXd&                   x) const override;
+                       const Eigen::VectorXd&             b) const override;
 
     std::string name() const override { return "Jacobi"; }
 };
