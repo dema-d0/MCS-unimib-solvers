@@ -30,7 +30,7 @@ SolverResult Gauss_SeidelSolver::solve(const Eigen::SparseMatrix<double>& A,
         }
     }
 
-    Eigen::VectorXd x_old = Eigen::VectorXd::Zero(n);   // inizializziamo x0: vettore di soli zeri
+    Eigen::VectorXd x = Eigen::VectorXd::Zero(n);   // inizializziamo x0: vettore di soli zeri
 
     SolverResult result;
 
@@ -48,17 +48,18 @@ SolverResult Gauss_SeidelSolver::solve(const Eigen::SparseMatrix<double>& A,
         }
 
         // update soluzione
-        Eigen::VectorXd x_new = lowerTriang(D - L, U * x_old + b);
+        Eigen::VectorXd x_new = lowerTriang(D - L, U * x + b);
+
+        ++iter;
 
         // condizione di arresto sulla norma
-        if(error(x_new, x_old) < tol_){
+        if(error(x_new, x) < tol_){
             result.converged  = true;
             result.iterations = iter;
             break;
         }
 
-        ++iter;
-        x_old = x_new;
+        x = x_new;
 
     }
 

@@ -1,12 +1,13 @@
 SRCDIR = src
 
-CXX = -c
+#o3: livello massimo di ottimizzazione
+CXX = -c -o3
 
-eigenEx.exe: eigenEx.o
-	g++ eigenEx.o -o eigenEx.exe
+main.exe: main.o
+	g++ main.o -o main.exe
 	
-eigenEx.o: $(SRCDIR)/eigenEx.cpp $(SRCDIR)/mtxRead.hpp $(SRCDIR)/triangularSolvers.hpp
-	g++ $(CXX) $(SRCDIR)/eigenEx.cpp -o eigenEx.o
+main.o: $(SRCDIR)/main.cpp $(SRCDIR)/utils.hpp $(SRCDIR)/triangularSolvers.hpp
+	g++ $(CXX) $(SRCDIR)/main.cpp -o main.o
 	
 .PHONY: clean
 

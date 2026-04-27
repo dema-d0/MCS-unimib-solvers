@@ -5,6 +5,7 @@
 #include <fstream>
 #include <Eigen/Sparse>
 #include <string>
+#include <vector>
 
 using namespace std;
 
@@ -13,21 +14,20 @@ using namespace std;
  */
 
 // TODO: controllo sul tipo di file dato?
-// TODO: matrici generiche o direttamente sparse? Nel secondo caso, cosa succederebbe se gli venisse dato contenuto "non sparso"?
-// (Seconda domanda forse paranoica)
+// TODO: sistemare precisione di memorizzazione dati? (c'è arrotondamento)
 
 /**
  * @param filePath stringa corrispondente alla posizione di un file
  * @return una matrice sparsa di valori double
  */
-const Eigen::MatrixXd getMatrix(string filePath) {
+const Eigen::SparseMatrix<double> getMatrix(string filePath) {
 
     ifstream inputMatrix;
     int rows, columns, entries;
 
     inputMatrix.open(filePath);
 
-    Eigen::MatrixXd mat(0, 0);
+    vector<Eigen::Triplet<double>> triplets;
 
     if(inputMatrix.is_open()){
 
@@ -37,18 +37,23 @@ const Eigen::MatrixXd getMatrix(string filePath) {
 
         inputMatrix >> rows >> columns >> entries;
 
-        mat = Eigen::MatrixXd(rows, columns);
+        triplets.reserve(entries);
 
         for (int entry = 0; entry < entries; entry++){    // scorre tutte le entrate specificate
     	    int i, j;
 	        double data;
 	        inputMatrix >> i >> j >> data;
-	        mat((i-1),(j-1)) = data;    // le matrici nei file .mtx partono da (1,1): serve diminuire di 1 gli indici
+            
+	        triplets.push_back(Eigen::Triplet<double>((i-1),(j-1), data));    // le matrici nei file .mtx partono da (1,1): serve diminuire di 1 gli indici
         }
 
         inputMatrix.close();
         
     }
+
+    Eigen::SparseMatrix<double> mat(rows, columns);
+
+    mat.setFromTriplets(triplets.begin(), triplets.end());
 
     return mat;    // provvisorio, sarebbe opportuno fare gestione errori in lettura
 }
