@@ -24,8 +24,8 @@ SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
     const auto t_start = std::chrono::high_resolution_clock::now();
 
     while (true) {
-        // Computa il residual r^(k) = b - A x^(k)
-        const Eigen::VectorXd r = b - A * x;
+        // Computa il residual r^(k) = A x^(k) - b
+        const Eigen::VectorXd r = A * x - b;
 
         // check criterio di convergenza: ||r|| / ||b|| < tol
         if (r.norm() / b_norm < tol_) {
@@ -34,7 +34,7 @@ SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
             break;
         }
 
-        // Check maximum iterations: stop if k > maxIter_
+        // Check max iterations:
         if (iter >= maxIter_) {
             result.converged  = false;
             result.iterations = iter;
@@ -42,7 +42,8 @@ SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
         }
 
         // Jacobi update: x^(k+1) = x^(k) + D^{-1} r^(k)
-        x += inv_diag.cwiseProduct(r);
+        // ggiungo quindi il prodotto dell'inversa della diagonale con il residual
+        x += inv_diag.cwiseProduct(-r);
         ++iter;
     }
 

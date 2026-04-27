@@ -17,9 +17,19 @@ class JacobiSolver : public IterativeSolver {
 public:
     using IterativeSolver::IterativeSolver;
 
-    // override del metodo solve: implementa l'algoritmo di Jacobi
+    /**
+     * @brief override del metodo solve() per risolvere A x = b usando l'algoritmo di Jacobi
+     * 
+     * @param A matrice del sistema lineare
+     * @param b vettore dei termini noti
+     * @return struct SolverResult con i risultati (convergenza, iterazioni, tempo di esecuzione, errore relativo)
+     */
     SolverResult solve(const Eigen::SparseMatrix<double>& A,
                        const Eigen::VectorXd&             b) const override;
-
+    /**
+     * @brief override del metodo name() 
+     * 
+     * @return std::string
+     */
     std::string name() const override { return "Jacobi"; }
 };
