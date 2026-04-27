@@ -1,6 +1,5 @@
-// TODO: nome migliore per il file - probabilmente utils - (e cambiare locazione dentro repo?)
-#ifndef MTX_READ
-#define MTX_READ
+#ifndef UTILS
+#define UTILS
 #endif
 
 #include <fstream>
@@ -24,7 +23,7 @@ using namespace std;
 const Eigen::MatrixXd getMatrix(string filePath) {
 
     ifstream inputMatrix;
-    int m, n, l;
+    int rows, columns, entries;
 
     inputMatrix.open(filePath);
 
@@ -36,11 +35,11 @@ const Eigen::MatrixXd getMatrix(string filePath) {
             inputMatrix.ignore(LONG_MAX, '\n');
         }
 
-        inputMatrix >> m >> n >> l;
+        inputMatrix >> rows >> columns >> entries;
 
-        mat = Eigen::MatrixXd(m, n);
+        mat = Eigen::MatrixXd(rows, columns);
 
-        for (int entry = 0; entry < l; entry++){    // scorre tutte le entrate specificate
+        for (int entry = 0; entry < entries; entry++){    // scorre tutte le entrate specificate
     	    int i, j;
 	        double data;
 	        inputMatrix >> i >> j >> data;
@@ -68,6 +67,17 @@ const Eigen::VectorXd exactSolution(unsigned int n){
 
     return v;
 }
+
+
+/**
+ * @brief calcolo errore relativo con norma di vettori
+ */
+double error(Eigen::VectorXd& exact, Eigen::VectorXd& approx){
+
+    return (exact - approx).norm() / exact.norm();
+
+}
+
 
 
 
