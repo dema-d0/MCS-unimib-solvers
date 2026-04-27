@@ -49,6 +49,8 @@ SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
     / tempo di fine esecuzione
     const auto t_end = std::chrono::high_resolution_clock::now();
     // calcolo tempo di esecuzione = fine-inzio
+    // duration restituisce un oggetto <Rep, Period>, 
+    // estraggo rep, period di default a secondi
     result.execution_seconds =
         std::chrono::duration<double>(t_end - t_start).count();
 
