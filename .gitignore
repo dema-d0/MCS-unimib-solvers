@@ -42,3 +42,6 @@
 
 # cartella matrici da dare in input
 dati/
+
+# cartella VsCode
+.vscode/
