@@ -7,11 +7,12 @@ SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
 { // const, non modifica lo stato interno dell'oggetto
    
     const int n = static_cast<int>(b.size()); // dimensione del vettore b (e quindi di x)
-    // x = Eigen::VectorXd::Zero(n);
+    Eigen::VectorXd x = Eigen::VectorXd::Zero(n);
     // Se x non ha la dimensione giusta, ridimensionala e inizializza a zero
+    /*
     if (x.size() != n) {
         x = Eigen::VectorXd::Zero(n);
-    }
+    }*/
     // Inverso della diagonale di A elemento x elemento
     // usa op. typesafe di Eigen cwiseInverse()
     const Eigen::VectorXd inv_diag = A.diagonal().cwiseInverse();
@@ -47,7 +48,7 @@ SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
         ++iter;
     }
 
-    / tempo di fine esecuzione
+    // tempo di fine esecuzione
     const auto t_end = std::chrono::high_resolution_clock::now();
     // calcolo tempo di esecuzione = fine-inzio
     // duration restituisce un oggetto <Rep, Period>, 

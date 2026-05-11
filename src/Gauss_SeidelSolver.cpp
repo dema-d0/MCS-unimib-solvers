@@ -53,7 +53,7 @@ SolverResult Gauss_SeidelSolver::solve(const Eigen::SparseMatrix<double>& A,
         ++iter;
 
         // condizione di arresto sulla norma
-        if(error(x_new, x) < tol_){
+        if(relative_error(x_new, x) < tol_){
             result.converged  = true;
             result.iterations = iter;
             break;

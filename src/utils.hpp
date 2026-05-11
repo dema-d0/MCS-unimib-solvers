@@ -77,7 +77,7 @@ const Eigen::VectorXd exactSolution(unsigned int n){
 /**
  * @brief calcolo errore relativo con norma di vettori
  */
-double error(Eigen::VectorXd& exact, Eigen::VectorXd& approx){
+double relative_error(Eigen::VectorXd& exact, Eigen::VectorXd& approx){
 
     return (exact - approx).norm() / exact.norm();
 
