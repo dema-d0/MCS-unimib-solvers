@@ -53,10 +53,8 @@ SolverResult SimpleGradientSolver::solve(const Eigen::SparseMatrix<double>& A,
     result.execution_seconds =
         std::chrono::duration<double>(t_end - t_start).count();
 
+    result.solVector = x;
+
     return result;
-
-
-
-
 
 }
