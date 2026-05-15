@@ -1,4 +1,4 @@
-#include "JacobiSolver.h"
+#include "JacobiSolver.h" 
 #include <chrono>           // tempo di esecuzione
 
 // aggiorna x usando solo la diagonale di A

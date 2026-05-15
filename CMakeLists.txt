@@ -2,6 +2,8 @@ cmake_minimum_required(VERSION 3.14)
 
 # nome progetto versione esclusivamente C++
 project(MCS-Iterative-Solvers VERSION 1.0 LANGUAGES CXX)
+
+# abilita export dei comandi di compilazione per strumenti esterni (es. clangd)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # C++17 standard e raise error se non supportato
