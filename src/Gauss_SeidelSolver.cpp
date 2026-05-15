@@ -2,11 +2,12 @@
 #include "triangularSolvers.hpp"
 #include <chrono>
 
-SolverResult Gauss_SeidelSolver::solve(const Eigen::SparseMatrix<double>& A,
-                       const Eigen::VectorXd& b) const
+SolverResult Gauss_SeidelSolver::solve(
+    const Eigen::SparseMatrix<double>& A,
+    const Eigen::VectorXd& b) const
 {
 
-    const unsigned int n = b.size();
+    const unsigned int n = static_cast<unsigned int>(b.size());
 
     // matrice di input viene scomposta in matrice diagonale D,
     // triangolare inferiore L e triangolare superiore U
