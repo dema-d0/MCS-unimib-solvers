@@ -14,13 +14,14 @@ using namespace std;
  */
 
 // TODO: controllo sul tipo di file dato?
-// TODO: sistemare precisione di memorizzazione dati? (c'è arrotondamento)
 
 /**
  * @param filePath stringa corrispondente alla posizione di un file
  * @return una matrice sparsa di valori double
  */
 const Eigen::SparseMatrix<double> getMatrix(string filePath) {
+
+    // TODO: controllo se matrice è sparsa
 
     ifstream inputMatrix;
     int rows, columns, entries;
@@ -56,21 +57,6 @@ const Eigen::SparseMatrix<double> getMatrix(string filePath) {
     mat.setFromTriplets(triplets.begin(), triplets.end());
 
     return mat;    // provvisorio, sarebbe opportuno fare gestione errori in lettura
-}
-
-
-/**
- * @param n dimensione del vettore
- * @return un vettore di dimensione n contenente solo 1
- */
-const Eigen::VectorXd exactSolution(unsigned int n){
-
-    Eigen::VectorXd v(n);
-
-    for(unsigned int i = 0; i < n; ++i)
-        v(i) = 1;
-
-    return v;
 }
 
 

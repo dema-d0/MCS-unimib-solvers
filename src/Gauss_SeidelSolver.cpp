@@ -68,10 +68,8 @@ SolverResult Gauss_SeidelSolver::solve(
     result.execution_seconds =
         std::chrono::duration<double>(t_end - t_start).count();
 
+
+    result.solVector = x;
+
     return result;
-
-
-
-
-
 }
