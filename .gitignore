@@ -53,3 +53,4 @@ build/
 dati/
 
 # cartella VsCode
+.vscode/
