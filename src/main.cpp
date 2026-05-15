@@ -6,8 +6,8 @@ using namespace std;
 
 
 // Test costruzione matrice sparsa da file .mtx
-void matrixCreationTest(){
-    const Eigen::MatrixXd m = getMatrix("dati/vem2.mtx");  
+void matrixCreationTest(string inputFile){
+    const Eigen::MatrixXd m = getMatrix(inputFile);  
 
     cout << "--- TEST COSTRUZIONE MATRICE ---" << endl;
     cout << "Primo elemento della matrice: " << m(143, 91) << endl;   // controllare prima entrata nel file che si usa
@@ -44,7 +44,7 @@ void matrixCreationTest(){
 // Test per costruzione vettore b dei termini noti
 void bVectorCalculationTest(){
 
-    const Eigen::VectorXd x = exactSolution(3);
+    const Eigen::VectorXd x = Eigen::VectorXd::Ones(3);
     Eigen::MatrixXd A(3, 3);
     for(unsigned int i = 0; i < 3; ++i){
         for(unsigned int j = 0; j < 3; ++j){
@@ -105,12 +105,28 @@ void triangularSolversTest(){
 }
 
 
-int main(){
+int main(int argc, char *argv[]){
 
-    
-    matrixCreationTest();
-    bVectorCalculationTest();
-    triangularSolversTest();
+    if (argc > 1){
+        string file(argv[1]);
+        matrixCreationTest(file);   // passiamo il primo argomento da riga di comando, convertito in stringa
+        bVectorCalculationTest();
+        triangularSolversTest();
+
+
+        const Eigen::MatrixXd coeff_mat = getMatrix(file);  // estraggo la matrice dei coefficienti dal file dato in input
+        
+        // costruisco il vettore soluzione esatta
+        const Eigen::VectorXd x_exact = Eigen::VectorXd::Ones();
+
+        const Eigen::VectorXd b = coeff_mat * x_exact;
+
+        // da qui istanziare vari solver e result, calcolare errori relativi sulle soluzioni fornite
+
+    }
+    else{
+        cout << "Inserire path al file della matrice" << endl;
+    }
  
     return 0;
 }
