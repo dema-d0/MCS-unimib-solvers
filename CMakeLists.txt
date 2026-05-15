@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 3.14)
 
 # nome progetto versione esclusivamente C++
 project(MCS-Iterative-Solvers VERSION 1.0 LANGUAGES CXX)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # C++17 standard e raise error se non supportato
 set(CMAKE_CXX_STANDARD 17)
