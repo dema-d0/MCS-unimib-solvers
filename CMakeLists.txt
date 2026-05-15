@@ -15,12 +15,12 @@ endif()
 # cerca Eigen >= 3.3 raise error se non trovato
 find_package(Eigen3 3.3 REQUIRED NO_MODULE)
 # cerca Python3 con interpreter, development e numpy raise error se non trovato
-find_package(Python3 REQUIRED COMPONENTS Interpreter Development NumPy)
+#find_package(Python3 REQUIRED COMPONENTS Interpreter Development NumPy)
 
 # cmake compila ogni .cpp in src e li linka in una libreria statica "solvers"
 add_library(solvers STATIC
     src/JacobiSolver.cpp
-    src/GaussSeidelSolver.cpp
+    src/Gauss_SeidelSolver.cpp
     src/SimpleGradientSolver.cpp
     src/ConjugateGradientSolver.cpp
 )
@@ -31,7 +31,7 @@ target_include_directories(solvers PUBLIC include)
 
 # linka la libreria solvers con Eigen e Python3 e numpy
 target_link_libraries(solvers PUBLIC Eigen3::Eigen
-    Python3::Python Python3::NumPy
+    #Python3::Python Python3::NumPy
 )
 ### OPZIONALE: ottimizzazione compilazione e warning
 # # private perché flag di compilazione non ereditati da chi linka la libreria
@@ -42,7 +42,7 @@ target_link_libraries(solvers PUBLIC Eigen3::Eigen
 # )
 
 # ── Main executable ────────────────────────────────────────────────────────────
-add_executable(Iterative_Solvers main.cpp)
+add_executable(Iterative_Solvers src/main.cpp)
 target_link_libraries(Iterative_Solvers PRIVATE solvers)
 
 ### OPZIONALE: ottimizzazione compilazione e warning
