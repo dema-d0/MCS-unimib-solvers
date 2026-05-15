@@ -4,12 +4,14 @@
 
 SolverResult ConjugateGradientSolver::solve(
     const Eigen::SparseMatrix<double>& A,
-    const Eigen::VectorXd&             b,
-    Eigen::VectorXd&                   x) const
+    const Eigen::VectorXd&             b) const
+    //Eigen::VectorXd&                   x) const
 {
+    // Dimensione del sistema
     const int n = static_cast<int>(b.size());
-    x = Eigen::VectorXd::Zero(n);
-
+    // Inizializza x^(0) = 0
+    Eigen::VectorXd x = Eigen::VectorXd::Zero(n);
+    // Norma di b
     const double b_norm = b.norm();
 
     // r^(0) = b - A x^(0) = b,  p^(0) = r^(0)
@@ -20,8 +22,10 @@ SolverResult ConjugateGradientSolver::solve(
     SolverResult result;
     int iter = 0;
 
+    // Tempo di inizio esecuzione
     const auto t_start = std::chrono::high_resolution_clock::now();
 
+    // effettivo ciclo iterativo del Gradient Coniugato
     while (true) {
         // Check stopping criterion: ||r^(k)|| / ||b|| < tol
         if (std::sqrt(rr) / b_norm < tol_) {
@@ -59,8 +63,10 @@ SolverResult ConjugateGradientSolver::solve(
         ++iter;
     }
 
+    // Tempo di fine esecuzione
     const auto t_end = std::chrono::high_resolution_clock::now();
-    result.elapsed_seconds =
+    // calcolo tempo di esecuzione = fine - inizio
+    result.execution_seconds =
         std::chrono::duration<double>(t_end - t_start).count();
 
     return result;

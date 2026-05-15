@@ -9,13 +9,26 @@
 ///   r^(k+1)   = r^(k) - alpha^(k) A p^(k)
 ///   beta^(k)  = ( r^(k+1), r^(k+1) ) / ( r^(k), r^(k) )
 ///   p^(k+1)   = r^(k+1) + beta^(k) p^(k)
+
+/**
+ * @brief Classe per il solver iterativo del Gradiente Coniugato
+    Eredita da IterativeSolver e implementa solve() e name()
+    solve() implementa l'algoritmo del Gradiente Coniugato per risolvere A x = b partendo da x=0
+ */
 class ConjugateGradientSolver : public IterativeSolver {
 public:
     using IterativeSolver::IterativeSolver;
 
+    /**
+     * @brief solve: implementa l'algoritmo del Gradiente Coniugato 
+     * 
+     * @param A Matrice del sistema lineare, deve essere simmetrica definita positiva
+     * @param b vettore dei termini noti
+     * @return SolverResult struttura con i risultati del solver: convergenza, iterazioni, tempo di esecuzione, errore relativo
+     */
     SolverResult solve(const Eigen::SparseMatrix<double>& A,
-                       const Eigen::VectorXd&             b,
-                       Eigen::VectorXd&                   x) const override;
+                       const Eigen::VectorXd&             b) const override;
+                       //Eigen::VectorXd&                   x) const override;
 
     std::string name() const override { return "Conjugate Gradient"; }
 };
