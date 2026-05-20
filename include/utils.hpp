@@ -6,6 +6,7 @@
 #include <Eigen/Sparse>
 #include <string>
 #include <vector>
+#include <stdexcept>
 
 using namespace std;
 
@@ -13,20 +14,49 @@ using namespace std;
  * @brief Funzionalità di supporto
  */
 
-// TODO: controllo sul tipo di file dato?
 
 /**
- * @param filePath stringa corrispondente alla posizione di un file
+ * @param filePath stringa corrispondente alla posizione del file di input
  * @return una matrice sparsa di valori double
  */
-const Eigen::SparseMatrix<double> getMatrix(string filePath) {
+const Eigen::SparseMatrix<double> getSparseMatrix(string filePath) {
 
-    // TODO: controllo se matrice è sparsa
+    // checking file type
+    if(filePath.substr(filePath.length() - 4) != ".mtx"){
+        throw std::invalid_argument("Invalid file: must be a .mtx file");
+    }
 
     ifstream inputMatrix;
-    int rows, columns, entries;
 
     inputMatrix.open(filePath);
+
+    // checking if matrix is sparse through .mtx file format
+    string header;
+    getline(inputMatrix, header);
+
+    // Header format: "%%MatrixMarket matrix [format] [type] [symmetry]"
+    // We need to check if format is "coordinate" (sparse) or "array" (dense)
+    
+    std::istringstream iss(header);
+    std::string token;
+    
+    // take first token in the line: if it's the file's header, it should be "%%MatrixMarket"
+    iss >> token;
+    if(token != "%MatrixMarket"){
+        throw std::runtime_error(filePath + "file header is not correctly formatted according to .mtx standard");
+    }
+    
+    iss >> token;   // skip "matrix"
+    
+    // Read the format field
+    iss >> token;
+
+    if(token != "coordinate"){
+        throw std::runtime_error("Matrix in file is not sparse");
+    }
+
+
+    int rows, columns, entries;
 
     vector<Eigen::Triplet<double>> triplets;
 
