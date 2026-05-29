@@ -7,9 +7,20 @@
 class SimpleGradientSolver : public IterativeSolver{
     using IterativeSolver::IterativeSolver;
 
-    // override del metodo solve: implementa l'algoritmo di Gauss-Seidel
-    SolverResult solve(const Eigen::SparseMatrix<double>& A,
-                       const Eigen::VectorXd&             b) const override;
+    /**
+     * @brief override del metodo solve: implementa l'algoritmo di Gauss-Seidel
 
+     * @param A matrice sparsa del sistema lineare
+     * @param b vettore dei termini noti
+
+     * @return SolverResult struttura con i risultati del solver: convergenza, iterazioni, tempo di esecuzione, errore relativo
+     */
+    SolverResult solve(const Eigen::SparseMatrix<double>& A, 
+                       const Eigen::VectorXd&             b) const override;
+    /**
+     * @brief restituisce il nome del risolutore
+     * 
+     * @return std::string 
+     */
     std::string name() const override { return "Gradiente semplice"; }
 };

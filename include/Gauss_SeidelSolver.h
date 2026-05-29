@@ -7,7 +7,14 @@
 class Gauss_SeidelSolver : public IterativeSolver{
     using IterativeSolver::IterativeSolver;
 
-    // override del metodo solve: implementa l'algoritmo di Gauss-Seidel
+    
+    /**
+     * @brief override del metodo solve: implementa l'algoritmo di Gauss-Seidel
+     * 
+     * @param A matrice sparsa del sistema lineare
+     * @param b vettore dei termini noti
+     * @return SolverResult struct con i risultati del solver: convergenza, iterazioni, tempo di esecuzione, errore relativo
+     */
     SolverResult solve(const Eigen::SparseMatrix<double>& A,
                        const Eigen::VectorXd&             b) const override;
 
