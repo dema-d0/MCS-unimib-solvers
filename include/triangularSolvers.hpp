@@ -15,7 +15,7 @@ Eigen::VectorXd lowerTriang(const Eigen::MatrixXd& L, const Eigen::VectorXd& b){
     unsigned int n = b.size();
     Eigen::VectorXd x(n);   // inizializzo vettore di dimensione n
 
-    x(0) = b(1) / L(0, 0);
+    x(0) = b(0) / L(0, 0);
     for(unsigned int j = 1; j < n; ++j){
         
         double sum = 0;
@@ -42,12 +42,12 @@ Eigen::VectorXd upperTriang(const Eigen::MatrixXd& U, const Eigen::VectorXd& b){
     unsigned int n = b.size();
     Eigen::VectorXd x(n);   // inizializzo vettore di dimensione n
 
-    x(n-1) = b(1) / U(n-1, n-1);
-    for(unsigned int j = n-2; j > 0; --j){
+    x(n-1) = b(n-1) / U(n-1, n-1);
+    for(int j = n-2; j >= 0; --j){
         
         double sum = 0;
 
-        for(unsigned int k = j; k < n; --k)
+        for(unsigned int k = j+1; k < n; ++k)
             sum += (U(j, k) / U(j, j)) * x(k);
 
         x(j) = (b(j) / U(j, j)) - sum;
