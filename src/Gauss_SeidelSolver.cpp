@@ -53,10 +53,12 @@ SolverResult Gauss_SeidelSolver::solve(
 
         ++iter;
 
-        // condizione di arresto sulla norma
-        if(relative_error(x_new, x) < tol_){
+        // condizione di arresto sulla norma: ||Ax^(k) - b|| / ||b|| < tol
+        // if(relative_error(x_new, x) < tol_){   // vecchio criterio: differenza tra iterate
+        if((A * x_new - b).norm() / b.norm() < tol_){
             result.converged  = true;
             result.iterations = iter;
+            result.solVector  = x_new;
             break;
         }
 

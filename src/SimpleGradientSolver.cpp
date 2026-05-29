@@ -24,21 +24,23 @@ SolverResult SimpleGradientSolver::solve(const Eigen::SparseMatrix<double>& A,
         }
         // calcolo del residuo pk = b - A xk
         Eigen::VectorXd pk = b - (A * x);
-
-        /* per qualche strano motivo di tipi fare direttamente la divisione tra i due
-            termini successivi non piace al compilatore */
-        // spiega in commenti successivi:
-        double a = pk.transpose() * pk;       // eigen restituisce una expression template
-        double c = pk.transpose() * (A * pk); // idem, ma assegnando a double eigen converte implicitamente
-        double alpha_k = a / c;               // divisione tra double
+        
+        // dividiamo in tre passaggi perché: 
+        // eigen restituisce una expression template invece di un double,
+        // expression template acquistano un tipo solo quando assegnate 
+        // il compilatore non saprebbe che tipo di dato deve dividere in num/den
+        double num = pk.transpose() * pk;       
+        double den = pk.transpose() * (A * pk);
+        double alpha_k = num / den;
 
         // update soluzione
         Eigen::VectorXd x_new = x + alpha_k * pk;
 
         ++iter;
 
-        // condizione di arresto sulla norma
-        if(relative_error(x_new, x) < tol_){
+        // condizione di arresto sulla norma: ||Ax^(k) - b|| / ||b|| < tol
+        // if(relative_error(x_new, x) < tol_){   // vecchio criterio: differenza tra iterate
+        if((A * x_new - b).norm() / b.norm() < tol_){
             result.converged  = true;
             result.iterations = iter;
             break;
