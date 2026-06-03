@@ -54,3 +54,13 @@ dati/
 
 # cartella VsCode
 .vscode/
+
+# Claude Code
+.claude/
+CLAUDE.md
+
+# Continue.dev
+.continue/
+
+# file di workspace di VsCode
+src/MCS-unimib-solvers.code-workspace
