@@ -1,8 +1,6 @@
 #pragma once
 #include "IterativeSolver.h"
 
-/// Conjugate Gradient solver for SPD systems.
-///
 /// Update rule:
 ///   alpha^(k) = ( r^(k), r^(k) ) / ( p^(k), A p^(k) )
 ///   x^(k+1)   = x^(k) + alpha^(k) p^(k)
@@ -31,7 +29,7 @@ public:
                        //Eigen::VectorXd&                   x) const override;
     
     /**
-     * @brief 
+     * @brief stampa il nome del solver 
      * 
      * @return std::string 
      */
