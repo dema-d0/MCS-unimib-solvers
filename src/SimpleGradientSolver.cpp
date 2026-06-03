@@ -20,6 +20,7 @@ SolverResult SimpleGradientSolver::solve(const Eigen::SparseMatrix<double>& A,
         if(iter >= maxIter_){
             result.converged  = false;
             result.iterations = iter;
+            result.solVector  = x;
             break;
         }
         // calcolo del residuo pk = b - A xk
@@ -43,6 +44,7 @@ SolverResult SimpleGradientSolver::solve(const Eigen::SparseMatrix<double>& A,
         if((A * x_new - b).norm() / b.norm() < tol_){
             result.converged  = true;
             result.iterations = iter;
+            result.solVector = x_new;
             break;
         }
 
@@ -55,8 +57,6 @@ SolverResult SimpleGradientSolver::solve(const Eigen::SparseMatrix<double>& A,
     // calcolo tempo di esecuzione = fine - inizio
     result.execution_seconds =
         std::chrono::duration<double>(t_end - t_start).count();
-
-    result.solVector = x;
 
     return result;
 
