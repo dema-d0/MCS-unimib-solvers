@@ -12,6 +12,8 @@ using namespace std;
 
 /**
  * @brief Funzionalità di supporto
+    * getSparseMatrix: legge una matrice da un file .mtx e la restituisce come matrice sparsa di Eigen
+    * relative_error: calcola l'errore relativo tra due vettori, utile per valutare la qualità della soluzione approssimata rispetto a una soluzione esatta (se disponibile)
  */
 
 
