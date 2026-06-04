@@ -4,7 +4,6 @@
 #include <string>
 #include <Eigen/Sparse>
 #include "SolverResult.h"
-#include "utils.h"
 
 /**
     @brief Classe astratta interfaccia per tutti i solver iterativi
