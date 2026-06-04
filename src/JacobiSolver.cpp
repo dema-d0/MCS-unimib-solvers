@@ -8,11 +8,7 @@ SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
    
     const int n = static_cast<int>(b.size()); // dimensione del vettore b (e quindi di x)
     Eigen::VectorXd x = Eigen::VectorXd::Zero(n);
-    // Se x non ha la dimensione giusta, ridimensionala e inizializza a zero
-    /*
-    if (x.size() != n) {
-        x = Eigen::VectorXd::Zero(n);
-    }*/
+   
     // Inverso della diagonale di A elemento x elemento
     // usa op. typesafe di Eigen cwiseInverse()
     const Eigen::VectorXd inv_diag = A.diagonal().cwiseInverse();
