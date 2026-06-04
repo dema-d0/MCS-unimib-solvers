@@ -1,5 +1,4 @@
 #include "SimpleGradientSolver.h"
-#include "triangularSolvers.hpp"
 #include <chrono>
 
 SolverResult SimpleGradientSolver::solve(const Eigen::SparseMatrix<double>& A,

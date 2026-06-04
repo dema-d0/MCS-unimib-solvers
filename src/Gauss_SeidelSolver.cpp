@@ -1,5 +1,5 @@
 #include "Gauss_SeidelSolver.h" 
-#include "triangularSolvers.hpp"
+#include "triangularSolvers.h"
 #include <chrono>
 #include <vector>
 
