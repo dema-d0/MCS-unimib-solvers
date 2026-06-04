@@ -26,6 +26,8 @@ add_library(solvers STATIC
     src/Gauss_SeidelSolver.cpp
     src/SimpleGradientSolver.cpp
     src/ConjugateGradientSolver.cpp
+    src/triangularSolvers.cpp
+    src/utils.cpp
 )
 
 # dice di risolvere le #include nella cartella include
