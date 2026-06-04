@@ -1,4 +1,6 @@
-#pragma once
+#ifndef JACOBI_SOLVER
+#define JACOBI_SOLVER
+
 #include "IterativeSolver.h"
 
 /// Jacobi iterative solver sistemi SPD .
@@ -33,3 +35,5 @@ public:
      */
     std::string name() const override { return "Jacobi"; }
 };
+
+#endif

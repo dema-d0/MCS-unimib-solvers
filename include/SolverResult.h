@@ -1,4 +1,6 @@
-#pragma once
+#ifndef SOLVER_RESULT
+#define SOLVER_RESULT
+
 #include <Eigen/Sparse>
 
 /**
@@ -11,3 +13,5 @@ struct SolverResult {
     double execution_seconds  = 0.0;   ///< tempo di esecuzione solver
     Eigen::VectorXd solVector;         ///< vettore soluzione, l'errore relativo si calcola nel main
 };
+
+#endif

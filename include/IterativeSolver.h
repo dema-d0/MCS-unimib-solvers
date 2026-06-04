@@ -1,9 +1,10 @@
-#pragma once
+#ifndef ITERATIVE_SOLVER
+#define ITERATIVE_SOLVER
 
 #include <string>
 #include <Eigen/Sparse>
 #include "SolverResult.h"
-#include "utils.hpp"
+#include "utils.h"
 
 /**
     @brief Classe astratta interfaccia per tutti i solver iterativi
@@ -47,3 +48,5 @@ protected:
     double tol_;     ///< parametro di tolleranza per la convergenza
     int    maxIter_; ///< numero massimo di iterazioni per il solver
 };
+
+#endif

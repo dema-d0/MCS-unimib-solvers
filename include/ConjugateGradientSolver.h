@@ -1,4 +1,6 @@
-#pragma once
+#ifndef CONJUGATE_GRADIENT_SOLVER
+#define CONJUGATE_GRADIENT_SOLVER
+
 #include "IterativeSolver.h"
 
 /// Update rule:
@@ -35,3 +37,5 @@ public:
      */
     std::string name() const override { return "Conjugate Gradient"; }
 };
+
+#endif

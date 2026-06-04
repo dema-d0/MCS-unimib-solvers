@@ -1,4 +1,6 @@
-#pragma once
+#ifndef SIMPLE_GRADIENT_SOLVER
+#define SIMPLE_GRADIENT_SOLVER
+
 #include "IterativeSolver.h"
 
 /**
@@ -24,3 +26,5 @@ class SimpleGradientSolver : public IterativeSolver{
      */
     std::string name() const override { return "Gradiente semplice"; }
 };
+
+#endif

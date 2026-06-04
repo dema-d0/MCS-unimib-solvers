@@ -1,4 +1,6 @@
-#pragma once
+#ifndef GAUSS_SEIDEL_SOLVER
+#define GAUSS_SEIDEL_SOLVER
+
 #include "IterativeSolver.h"
 
 /**
@@ -20,3 +22,5 @@ class Gauss_SeidelSolver : public IterativeSolver{
 
     std::string name() const override { return "Gauß-Seidel"; }
 };
+
+#endif
