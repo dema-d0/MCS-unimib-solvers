@@ -1,13 +1,8 @@
 #ifndef UTILS
 #define UTILS
 
-#include <fstream>
 #include <Eigen/Sparse>
 #include <string>
-#include <vector>
-#include <stdexcept>
-
-using namespace std;
 
 /**
  * @file utils
@@ -17,11 +12,12 @@ using namespace std;
  */
 
 /**
- * @brief legge una matrice da un file .mtx e la restituisce come matrice sparsa di Eigen
+ * @brief method getSparseMatrix:
+   legge una matrice da un file .mtx e la restituisce come matrice sparsa di Eigen
  * @param filePath stringa corrispondente alla posizione del file di input
  * @return una matrice sparsa di valori double
  */
-const Eigen::SparseMatrix<double> getSparseMatrix(string filePath);
+const Eigen::SparseMatrix<double> getSparseMatrix(const std::string& filePath);
 
 
 /**
@@ -30,6 +26,6 @@ const Eigen::SparseMatrix<double> getSparseMatrix(string filePath);
  * @param approx vettore soluzione approssimata
  * @return errore relativo
  */
-double relative_error(Eigen::VectorXd& exact, Eigen::VectorXd& approx);
+double relative_error(const Eigen::VectorXd& exact, const Eigen::VectorXd& approx);
 
 #endif
