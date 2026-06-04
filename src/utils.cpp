@@ -10,7 +10,7 @@ using namespace std;
 const Eigen::SparseMatrix<double> getSparseMatrix(const string& filePath) {
     // check file type
     if(filePath.substr(filePath.length() - 4) != ".mtx"){
-        throw std::invalid_argument("Invalid file: must be a .mtx file");
+        throw invalid_argument("Invalid file: must be a .mtx file");
     }
 
     int rows;           // righe matrice
@@ -100,6 +100,3 @@ const Eigen::SparseMatrix<double> getSparseMatrix(const string& filePath) {
 double relative_error(const Eigen::VectorXd& exact, const Eigen::VectorXd& approx){
     return (exact - approx).norm() / exact.norm();
 }
-
-
-
