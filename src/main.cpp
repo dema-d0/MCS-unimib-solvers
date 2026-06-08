@@ -1,7 +1,8 @@
 #include <iostream>
 #include <cmath>
-#include "triangularSolvers.h"
+#include <exception>    // invalid_argument, runtime_error
 #include "utils.h"
+#include "triangularSolvers.h"
 #include "JacobiSolver.h"
 #include "Gauss_SeidelSolver.h"
 #include "SimpleGradientSolver.h"
