@@ -12,6 +12,15 @@ SolverResult ConjugateGradientSolver::solve(
         throw std::invalid_argument("Coefficient matrix must be square");
     }
 
+    // verifica se la matrice è simmetrica e definita positiva tramite algoritmo di Cholesky
+    // TODO: in questo caso va bene usare l'implementazione fornita da Eigen essendo un metodo diretto, quindi non esplicitamente richiesto dalla traccia?
+    try{
+        Eigen::SimplicialLLT choleskyVerificator(A);    // istanziazione della classe-fattorizzazione di Cholesky esegue direttamente la fattorizzazione
+    }catch(const std::exception& e){    // se l'istanziazione della classe che fornisce Cholesky fallisce vuol dire che la matrice non rispetta requisiti
+        throw std::runtime_error("Matrix is not symmetric or positive definite");
+    }
+    
+
     ///// INIT strutture e var /////
     const int n = static_cast<int>(b.size());           // Dimensione del sistema
     Eigen::VectorXd x = Eigen::VectorXd::Zero(n); // Inizializza x^(0) = 0

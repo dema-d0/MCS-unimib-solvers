@@ -10,6 +10,13 @@ SolverResult SimpleGradientSolver::solve(const Eigen::SparseMatrix<double>& A,
         throw std::invalid_argument("Coefficient matrix must be square");
     }
 
+    // verifica se la matrice è simmetrica e definita positiva tramite algoritmo di Cholesky
+    try{
+        Eigen::SimplicialLLT choleskyVerificator(A);    // istanziazione della classe-fattorizzazione di Cholesky esegue direttamente la fattorizzazione
+    }catch(const std::exception& e){    // se l'istanziazione della classe che fornisce Cholesky fallisce vuol dire che la matrice non rispetta i requisiti
+        throw std::runtime_error("Matrix is not symmetric or positive definite");
+    }
+
     // inizializzazione size del vettore termini noti
     const unsigned int n = b.size();
     // inizializzazione x0: vettore di soli zeri
