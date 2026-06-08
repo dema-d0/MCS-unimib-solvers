@@ -6,6 +6,12 @@ SolverResult ConjugateGradientSolver::solve(
     const Eigen::SparseMatrix<double>& A,
     const Eigen::VectorXd&             b) const
 {
+
+    // controlla se la matrice è quadrata
+    if(A.cols() != A.rows()){
+        throw std::invalid_argument("Coefficient matrix must be square");
+    }
+
     ///// INIT strutture e var /////
     const int n = static_cast<int>(b.size());           // Dimensione del sistema
     Eigen::VectorXd x = Eigen::VectorXd::Zero(n); // Inizializza x^(0) = 0

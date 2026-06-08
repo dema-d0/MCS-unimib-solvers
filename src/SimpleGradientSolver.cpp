@@ -4,6 +4,12 @@
 SolverResult SimpleGradientSolver::solve(const Eigen::SparseMatrix<double>& A,
                                          const Eigen::VectorXd& b) const
 {
+
+    // controlla se la matrice è quadrata
+    if(A.cols() != A.rows()){
+        throw std::invalid_argument("Coefficient matrix must be square");
+    }
+
     // inizializzazione size del vettore termini noti
     const unsigned int n = b.size();
     // inizializzazione x0: vettore di soli zeri

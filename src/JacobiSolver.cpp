@@ -1,11 +1,17 @@
 #include "JacobiSolver.h" 
 #include <chrono>           // tempo di esecuzione
+#include <stdexcept>    // invalid argument
 
 // aggiorna x usando solo la diagonale di A
 SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
                                   const Eigen::VectorXd&             b) const
 { // const, non modifica lo stato interno dell'oggetto
    
+    // controlla se la matrice è quadrata
+    if(A.cols() != A.rows()){
+        throw std::invalid_argument("Coefficient matrix A must be square");
+    }
+
     const int n = static_cast<int>(b.size()); // dimensione del vettore b (e quindi di x)
     Eigen::VectorXd x = Eigen::VectorXd::Zero(n);
    

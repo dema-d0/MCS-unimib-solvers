@@ -8,6 +8,11 @@ SolverResult Gauss_SeidelSolver::solve(
     const Eigen::VectorXd& b) const
 {
 
+    // controlla se la matrice è quadrata
+    if(A.cols() != A.rows()){
+        throw std::invalid_argument("Coefficient matrix must be square");
+    }
+
     const unsigned int n = static_cast<unsigned int>(b.size());
 
     // matrice di input viene scomposta in matrice diagonale D,
