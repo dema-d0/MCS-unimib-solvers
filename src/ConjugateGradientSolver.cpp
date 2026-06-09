@@ -1,4 +1,5 @@
 #include "ConjugateGradientSolver.h"
+#include <stdexcept>    // invalid_argument, runtime_error
 #include <chrono>
 #include <cmath>
 
@@ -14,11 +15,14 @@ SolverResult ConjugateGradientSolver::solve(
 
     // verifica se la matrice è simmetrica e definita positiva tramite algoritmo di Cholesky
     // TODO: in questo caso va bene usare l'implementazione fornita da Eigen essendo un metodo diretto, quindi non esplicitamente richiesto dalla traccia?
-    try{
-        Eigen::SimplicialLLT choleskyVerificator(A);    // istanziazione della classe-fattorizzazione di Cholesky esegue direttamente la fattorizzazione
-    }catch(const std::exception& e){    // se l'istanziazione della classe che fornisce Cholesky fallisce vuol dire che la matrice non rispetta requisiti
-        throw std::runtime_error("Matrix is not symmetric or positive definite");
+    try {
+        Eigen::SimplicialLLT<Eigen::SparseMatrix<double>> chol(A);
+        if(chol.info() != Eigen::Success)
+            throw std::runtime_error("Matrix is not symmetric or positive definite");
+    } catch (const std::bad_alloc&) {
+        throw std::runtime_error("Not enough memory for Cholesky factorization");
     }
+
     
 
     ///// INIT strutture e var /////
