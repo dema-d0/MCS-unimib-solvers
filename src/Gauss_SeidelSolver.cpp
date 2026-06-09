@@ -2,6 +2,7 @@
 #include "triangularSolvers.h"
 #include <chrono>
 #include <vector>
+#include <stdexcept>       // invalid_argument, runtime_error
 
 SolverResult Gauss_SeidelSolver::solve(
     const Eigen::SparseMatrix<double>& A,
