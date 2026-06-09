@@ -1,5 +1,6 @@
 #include "SimpleGradientSolver.h"
 #include <chrono>
+#include <stdexcept>    // invalid_argument, runtime_error
 
 SolverResult SimpleGradientSolver::solve(const Eigen::SparseMatrix<double>& A,
                                          const Eigen::VectorXd& b) const
@@ -11,10 +12,12 @@ SolverResult SimpleGradientSolver::solve(const Eigen::SparseMatrix<double>& A,
     }
 
     // verifica se la matrice è simmetrica e definita positiva tramite algoritmo di Cholesky
-    try{
-        Eigen::SimplicialLLT choleskyVerificator(A);    // istanziazione della classe-fattorizzazione di Cholesky esegue direttamente la fattorizzazione
-    }catch(const std::exception& e){    // se l'istanziazione della classe che fornisce Cholesky fallisce vuol dire che la matrice non rispetta i requisiti
-        throw std::runtime_error("Matrix is not symmetric or positive definite");
+    try {
+        Eigen::SimplicialLLT<Eigen::SparseMatrix<double>> chol(A);
+        if(chol.info() != Eigen::Success)
+            throw std::runtime_error("Matrix is not symmetric or positive definite");
+    } catch (const std::bad_alloc&) {
+        throw std::runtime_error("Not enough memory for Cholesky factorization");
     }
 
     // inizializzazione size del vettore termini noti
