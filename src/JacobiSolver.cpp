@@ -1,5 +1,6 @@
 #include "JacobiSolver.h" 
 #include <chrono>           // tempo di esecuzione
+#include <stdexcept>       // invalid_argument, runtime_error
 
 // aggiorna x usando solo la diagonale di A
 SolverResult JacobiSolver::solve(const Eigen::SparseMatrix<double>& A,
