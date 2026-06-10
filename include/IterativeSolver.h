@@ -13,8 +13,7 @@ class IterativeSolver {
 public:
     /// @param tolerance      tolleranza per il criterio di convergenza (default 1e-6)
     /// @param maxIterations  numero massimo di iterazioni (default 20000)
-    explicit IterativeSolver(double tolerance,
-         int maxIterations = 20000)
+    explicit IterativeSolver(double tolerance, int maxIterations = 20000)
         : tol_(tolerance), maxIter_(maxIterations) {}
     
     /**
