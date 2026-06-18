@@ -17,6 +17,7 @@
  */
 class ConjugateGradientSolver : public IterativeSolver {
 public:
+    // eredita il costruttore con tol, maxIter da interfaccia
     using IterativeSolver::IterativeSolver;
 
     /**

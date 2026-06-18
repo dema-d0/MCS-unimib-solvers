@@ -7,8 +7,9 @@
  * @brief classe risolutore iterativo Gauss-Seidel
  */
 class Gauss_SeidelSolver : public IterativeSolver{
+public:
+    // eredita il costruttore con tol, maxIter da interfaccia
     using IterativeSolver::IterativeSolver;
-
     
     /**
      * @brief override del metodo solve: implementa l'algoritmo di Gauss-Seidel

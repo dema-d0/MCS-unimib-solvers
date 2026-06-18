@@ -7,6 +7,8 @@
  * @brief classe risolutore iterativo con metodo del gradiente generico
  */
 class SimpleGradientSolver : public IterativeSolver{
+public:
+    // eredita il costruttore con tol, maxIter da interfaccia
     using IterativeSolver::IterativeSolver;
 
     /**
