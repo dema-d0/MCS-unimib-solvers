@@ -130,7 +130,7 @@ int main(int argc, char *argv[]){
             return 1;
         }
         // costruisco il vettore soluzione esatta
-        const Eigen::VectorXd x_exact = Eigen::VectorXd::Ones(coeff_mat.size());
+        const Eigen::VectorXd x_exact = Eigen::VectorXd::Ones(coeff_mat.rows());
         // vettore dei termini noti
         const Eigen::VectorXd b = coeff_mat * x_exact;
         
