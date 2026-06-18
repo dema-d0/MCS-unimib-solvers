@@ -12,7 +12,7 @@ public:
     using IterativeSolver::IterativeSolver;
 
     /**
-     * @brief override del metodo solve: implementa l'algoritmo di Gauss-Seidel
+     * @brief override del metodo solve: implementa l'algoritmo del Gradiente semplice
 
      * @param A matrice sparsa del sistema lineare
      * @param b vettore dei termini noti

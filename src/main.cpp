@@ -1,7 +1,6 @@
 #include <iostream>
 //#include <cmath> // matematica da eigen
 #include <exception>    
-#include "SolverResult.h"
 #include "utils.h"
 //#include "triangularSolvers.h" // triangularSolversTets
 #include "JacobiSolver.h"
