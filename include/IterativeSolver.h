@@ -11,8 +11,16 @@
 */
 class IterativeSolver {
 public:
-    /// @param tolerance      tolleranza per il criterio di convergenza (default 1e-6)
-    /// @param maxIterations  numero massimo di iterazioni (default 20000)
+
+
+    /**
+     * @brief Construttore 2 param, tol e maxIter
+        explicit perché ha 2 param, ma il secondo ha in default 
+        --> può essere chiamato con un solo parametro --> conversioni implicite
+     * 
+     * @param tolerance tolleranza per il criterio di convergenza (default 1e-6)
+     * @param maxIterations numero massimo di iterazioni (default 20000)
+     */
     explicit IterativeSolver(double tolerance, int maxIterations = 20000)
         : tol_(tolerance), maxIter_(maxIterations) {}
     
