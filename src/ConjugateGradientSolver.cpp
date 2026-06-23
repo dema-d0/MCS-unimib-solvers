@@ -1,7 +1,7 @@
 #include "ConjugateGradientSolver.h"
 #include <stdexcept>    // invalid_argument, runtime_error
 #include <chrono>
-#include <cmath>
+
 
 SolverResult ConjugateGradientSolver::solve(
     const Eigen::SparseMatrix<double>& A,
@@ -31,18 +31,17 @@ SolverResult ConjugateGradientSolver::solve(
     const double b_norm = b.norm();                    // Norma di b
 
     Eigen::VectorXd r = b;        // r^(0) = b - A*0 = b  (residuo)
-    Eigen::VectorXd p = r;        // p^(0) = r^(0)        (direzione di discesa)
-    double rr = r.squaredNorm();  // ||r^(k)||²
+    Eigen::VectorXd p = r;        // d^(0) = r^(0)        (direzione di discesa)
 
     SolverResult result;
     int iter = 0;
     // Tempo di inizio esecuzione
     const auto t_start = std::chrono::high_resolution_clock::now();
 
-    // ciclo iterativo del Gradient Coniugato
+    // ciclo iterativo del Gradiente Coniugato (Algoritmo 9, pag. 83)
     while (true) {
-        // Check tol
-        if (std::sqrt(rr) / b_norm < tol_) {
+        // Check tol: ||r^(k)|| / ||b|| < tol
+        if (r.norm() / b_norm < tol_) {
             result.converged  = true;
             result.iterations = iter;
             result.solVector = x;
@@ -56,15 +55,20 @@ SolverResult ConjugateGradientSolver::solve(
             break;
         }
 
-        const Eigen::VectorXd Ap = A * p;
-        const double alpha = rr / p.dot(Ap);  // passo ottimale lungo p^(k)
-        x += alpha * p;                         // spostamento di alpha passi lungo p^(k)
-        r -= alpha * Ap;                        // aggiornamento residuo senza ricalcolarlo
-
-        const double rr_new = r.squaredNorm(); // ||r^(k+1)||²
-        const double beta = rr_new / rr;       // scala il contributo della direzione precedente
-        p = r + beta * p;                      // nuova direzione coniugata a tutte le precedenti
-        rr = rr_new;                           // aggiorno rr
+        // y = Ad^(k)
+        const Eigen::VectorXd y = A * p;
+        // alpha_k = (d^(k) · r^(k)) / (d^(k) · Ad^(k))
+        const double alpha = p.dot(r) / p.dot(y);
+        // x^(k+1) = x^(k) + alpha_k * d^(k)
+        x += alpha * p;
+        // r^(k+1) = b - Ax^(k+1)
+        r = b - A * x;
+        // w = Ar^(k+1)
+        const Eigen::VectorXd w = A * r;
+        // beta_k = (d^(k) · Ar^(k+1)) / (d^(k) · Ad^(k))
+        const double beta = p.dot(w) / p.dot(y);
+        // d^(k+1) = r^(k+1) - beta_k * d^(k)
+        p = r - beta * p;
 
         ++iter;
     }

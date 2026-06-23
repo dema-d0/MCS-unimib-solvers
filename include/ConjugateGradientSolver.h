@@ -4,10 +4,10 @@
 #include "IterativeSolver.h"
 
 /// Update rule:
-///   alpha^(k) = ( r^(k), r^(k) ) / ( p^(k), A p^(k) )
+///   alpha^(k) = (r^(k), r^(k)) / (p^(k), A p^(k))
 ///   x^(k+1)   = x^(k) + alpha^(k) p^(k)
 ///   r^(k+1)   = r^(k) - alpha^(k) A p^(k)
-///   beta^(k)  = ( r^(k+1), r^(k+1) ) / ( r^(k), r^(k) )
+///   beta^(k)  = (r^(k+1), r^(k+1)) / (r^(k), r^(k))
 ///   p^(k+1)   = r^(k+1) + beta^(k) p^(k)
 
 /**
