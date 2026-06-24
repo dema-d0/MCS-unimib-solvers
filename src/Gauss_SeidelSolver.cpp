@@ -22,31 +22,9 @@ SolverResult Gauss_SeidelSolver::solve(
     Eigen::SparseMatrix<double> L(n, n);
     Eigen::SparseMatrix<double> U(n, n);
     // inizializzate A, D, L, U
-    // --> fill x costruire i sistemi triangolari da risolvere in ogni iterazione
-
-    // --- ALTERNATIVA 1(scartata): costruzione D, L, U con doppio for su tutti gli n*n elementi ---
-    // rovina la natura sparsa della matrice: inserisce degli zeri in D, L, U dove A ha zero,
-    // invece di lasciare quei posti vuoti (non-zero) nelle sparse matrix.
-    // --> annulla tutto l'obbiettivo di usare matrici sparse, 
-    /*
-    for(unsigned int row = 0; row < n; ++row){
-
-        for(unsigned int col = 0; col < n; ++col){
-
-            if(row == col){
-                D.coeffRef(row, col) = A.coeff(row, col);
-            }
-            else if(row > col){
-                L.coeffRef(row, col) = A.coeff(row, col);
-            }
-            else{
-                U.coeffRef(row, col) = A.coeff(row, col);
-            }
-        }
-    }
-    */
     
-    // --- ALTERNATIVA 2: costruzione D, L, U con triplets ---
+    // --> fill x costruire i sistemi triangolari da risolvere in ogni iterazione
+    // --- costruzione D, L, U con triplets ---
     // Scorre solo gli elementi non-zero di A grazie ad InnerIterator,
     // li accumula in liste, poi costruisce le tre matrici in un colpo solo.
     // mantiene la struttura sparsa della matrice.
@@ -89,8 +67,8 @@ SolverResult Gauss_SeidelSolver::solve(
             result.solVector = x;
             break;
         }
-        // update soluzione
-        Eigen::VectorXd x_new = lowerTriang(D - L, U * x + b);
+        // update soluzione: risolve il sistema triangolare inferiore (D+L) x_new = b - Ux
+        Eigen::VectorXd x_new = lowerTriang(D + L, b - U * x);
         ++iter;
 
         // condizione di arresto sulla norma: ||Ax^(k) - b|| / ||b|| < tol
