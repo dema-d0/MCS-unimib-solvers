@@ -37,7 +37,7 @@ const Eigen::SparseMatrix<double> getSparseMatrix(const string& filePath) {
         
         // primo token, should be "%%MatrixMarket"
         iss >> token;
-        if(token != "%%MatrixMarket"){
+        if(token != "%%MatrixMarket" && token != "%MatrixMarket"){
             throw runtime_error(filePath + "file header is not correctly formatted according to .mtx standard");
         }
         // 2° token - "matrix" o "vector" 
