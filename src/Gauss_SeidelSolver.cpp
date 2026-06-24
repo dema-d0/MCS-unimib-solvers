@@ -67,7 +67,8 @@ SolverResult Gauss_SeidelSolver::solve(
             result.solVector = x;
             break;
         }
-        // update soluzione: risolve il sistema triangolare inferiore (D+L) x_new = b - Ux
+        // update soluzione: risolve il sistema triangolare inferiore 
+        // x_new t.c.; (D+L) x_new = b - Ux
         Eigen::VectorXd x_new = lowerTriang(D + L, b - U * x);
         ++iter;
 
