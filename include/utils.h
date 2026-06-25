@@ -12,7 +12,7 @@
  */
 
 /**
- * @brief method getSparseMatrix:
+ * @brief getSparseMatrix:
    legge una matrice da un file .mtx e la restituisce come matrice sparsa di Eigen
  * @param filePath stringa corrispondente alla posizione del file di input
  * @return una matrice sparsa di valori double
