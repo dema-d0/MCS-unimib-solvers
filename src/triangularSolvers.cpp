@@ -22,7 +22,7 @@ Eigen::VectorXd lowerTriang(const Eigen::SparseMatrix<double>& L, const Eigen::V
 
 Eigen::VectorXd upperTriang(const Eigen::SparseMatrix<double>& U, const Eigen::VectorXd& b){
 
-    unsigned int n = b.size();
+    const int n = static_cast<int>(b.size());
     Eigen::VectorXd x(n);   // inizializzo vettore di dimensione n
 
     x(n-1) = b(n-1) / U.coeff(n-1, n-1);
