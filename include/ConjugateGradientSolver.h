@@ -31,8 +31,7 @@ public:
      */
     SolverResult solve(const Eigen::SparseMatrix<double>& A,
                        const Eigen::VectorXd&             b) const override;
-                       //Eigen::VectorXd&                   x) const override;
-    
+                           
     /**
      * @brief stampa il nome del solver 
      * 
