@@ -53,9 +53,11 @@ const Eigen::SparseMatrix<double> getSparseMatrix(const string& filePath) {
         }
         // 4° token - data type (real, complex, integer, pattern) — skip
         iss >> token;
-        // 5° token - symmetry (general, symmetric)
+        // 5° token - mat simmetrica (general, symmetric)
         bool isSymmetric = false;
+        // se c'è un 5° token
         if(iss >> token){
+            // valore bool, true se il token è == a symmetric
             isSymmetric = (token == "symmetric");
         }
         //// fine check header ////
