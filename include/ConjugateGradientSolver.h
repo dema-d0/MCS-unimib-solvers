@@ -3,12 +3,14 @@
 
 #include "IterativeSolver.h"
 
-/// Update rule:
-///   alpha^(k) = (r^(k), r^(k)) / (p^(k), A p^(k))
-///   x^(k+1)   = x^(k) + alpha^(k) p^(k)
-///   r^(k+1)   = r^(k) - alpha^(k) A p^(k)
-///   beta^(k)  = (r^(k+1), r^(k+1)) / (r^(k), r^(k))
-///   p^(k+1)   = r^(k+1) + beta^(k) p^(k)
+/// Algoritmo 9 (appunti pag. 83):
+///   y^(k)     = A d^(k)
+///   alpha^(k) = (d^(k), r^(k)) / (d^(k), y^(k))
+///   x^(k+1)   = x^(k) + alpha^(k) d^(k)
+///   r^(k+1)   = b - A x^(k+1)
+///   w^(k)     = A r^(k+1)
+///   beta^(k)  = (d^(k), w^(k)) / (d^(k), y^(k))
+///   d^(k+1)   = r^(k+1) - beta^(k) d^(k)
 
 /**
  * @brief Classe per il solver iterativo del Gradiente Coniugato
