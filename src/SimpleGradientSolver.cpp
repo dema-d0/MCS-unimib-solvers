@@ -21,12 +21,12 @@ SolverResult SimpleGradientSolver::solve(const Eigen::SparseMatrix<double>& A,
     }
 
     // inizializzazione size del vettore termini noti
-    const unsigned int n = b.size();
+    const unsigned int n = static_cast<int>(b.size());
     // inizializzazione x0: vettore di soli zeri
     Eigen::VectorXd x = Eigen::VectorXd::Zero(n);   
     // struct result, riempita in iterazione e restituita alla fine
     SolverResult result;
-    unsigned int iter = 0;
+    int iter = 0;
     // tempo di inizio esecuzione
     const auto t_start = std::chrono::high_resolution_clock::now();
 
