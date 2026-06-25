@@ -128,6 +128,15 @@ int main(int argc, char *argv[]){
             cerr << "Error: " << e.what() << "\n";
             return 1;
         }
+        // verifica SPD tramite fattorizzazione di Cholesky (una sola volta per tutti i solver)
+        try {
+            Eigen::SimplicialLLT<Eigen::SparseMatrix<double>> chol(coeff_mat);
+            if(chol.info() != Eigen::Success)
+                throw runtime_error("Matrix is not symmetric or positive definite");
+        } catch (const bad_alloc&) {
+            throw runtime_error("Not enough memory for Cholesky factorization");
+        }
+
         // costruisco il vettore soluzione esatta
         const Eigen::VectorXd x_exact = Eigen::VectorXd::Ones(coeff_mat.rows());
         // vettore dei termini noti
@@ -135,96 +144,96 @@ int main(int argc, char *argv[]){
         
         ///// da qui istanziare vari solver e result, 
         cout << "Testing with tol = " << tol << " and maxIter = " << maxIter << "..." << endl;
-            // istanziare e testare i solver con tol e maxIter, calcolare errori relativi
-            JacobiSolver jacobi_solver(tol, maxIter);
-                    SolverResult jacobi_result = jacobi_solver.solve(coeff_mat, b);
-                    // stampa attributi struct result
-                    cout << "Jacobi solver: " << "\n";
-                    cout << "converged: " << jacobi_result.converged << "\n";
-                    cout << "iterations: " << jacobi_result.iterations << "\n";
-                    cout << "execution time: " << jacobi_result.execution_seconds << "\n";
-                    double jacobi_error = relative_error(x_exact, jacobi_result.solVector);
-                    cout << "Jacobi solver error: " << jacobi_error << endl;
+        // istanziare e testare i solver con tol e maxIter, calcolare errori relativi
+        JacobiSolver jacobi_solver(tol, maxIter);
+        SolverResult jacobi_result = jacobi_solver.solve(coeff_mat, b);
+        // stampa attributi struct result
+        cout << "Jacobi solver: " << "\n";
+        cout << "converged: " << jacobi_result.converged << "\n";
+        cout << "iterations: " << jacobi_result.iterations << "\n";
+        cout << "execution time: " << jacobi_result.execution_seconds << "\n";
+        double jacobi_error = relative_error(x_exact, jacobi_result.solVector);
+        cout << "Jacobi solver error: " << jacobi_error << endl;
 
-                    Gauss_SeidelSolver gs_solver(tol, maxIter);
-                    SolverResult gs_result = gs_solver.solve(coeff_mat, b);
-                    // stampa attributi struct result
-                    cout << "Gauss-Seidel solver: " << "\n";
-                    cout << "converged: " << gs_result.converged << "\n";
-                    cout << "iterations: " << gs_result.iterations << "\n";
-                    cout << "execution time: " << gs_result.execution_seconds << "\n";
-                    double gs_error = relative_error(x_exact, gs_result.solVector);
-                    cout << "Gauss-Seidel solver error: " << gs_error << endl;
+        Gauss_SeidelSolver gs_solver(tol, maxIter);
+        SolverResult gs_result = gs_solver.solve(coeff_mat, b);
+        // stampa attributi struct result
+        cout << "Gauss-Seidel solver: " << "\n";
+        cout << "converged: " << gs_result.converged << "\n";
+        cout << "iterations: " << gs_result.iterations << "\n";
+        cout << "execution time: " << gs_result.execution_seconds << "\n";
+        double gs_error = relative_error(x_exact, gs_result.solVector);
+        cout << "Gauss-Seidel solver error: " << gs_error << endl;
 
-                    SimpleGradientSolver sg_solver(tol, maxIter);
-                    SolverResult sg_result = sg_solver.solve(coeff_mat, b);      
-                    // stampa attributi struct result
-                    cout << "Gradient solver: " << "\n";
-                    cout << "converged: " << sg_result.converged << "\n";
-                    cout << "iterations: " << sg_result.iterations << "\n";
-                    cout << "execution time: " << sg_result.execution_seconds << "\n";
-                    double sg_error = relative_error(x_exact, sg_result.solVector);
-                    cout << "Simple Gradient solver error: " << sg_error << endl;
-                    
-                    ConjugateGradientSolver cg_solver(tol, maxIter);
-                    SolverResult cg_result = cg_solver.solve(coeff_mat, b);
-                    // stampa attributi struct result
-                    cout << "Conjugate Gradient solver: " << "\n";
-                    cout << "converged: " << cg_result.converged << "\n";
-                    cout << "iterations: " << cg_result.iterations << "\n";
-                    cout << "execution time: " << cg_result.execution_seconds << "\n";
-                    double cg_error = relative_error(x_exact, cg_result.solVector);
-                    cout << "Conjugate Gradient solver error: " << cg_error << endl;
+        SimpleGradientSolver sg_solver(tol, maxIter);
+        SolverResult sg_result = sg_solver.solve(coeff_mat, b);      
+        // stampa attributi struct result
+        cout << "Gradient solver: " << "\n";
+        cout << "converged: " << sg_result.converged << "\n";
+        cout << "iterations: " << sg_result.iterations << "\n";
+        cout << "execution time: " << sg_result.execution_seconds << "\n";
+        double sg_error = relative_error(x_exact, sg_result.solVector);
+        cout << "Simple Gradient solver error: " << sg_error << endl;
         
-                    // test opzionali su tutte le altre tols default
+        ConjugateGradientSolver cg_solver(tol, maxIter);
+        SolverResult cg_result = cg_solver.solve(coeff_mat, b);
+        // stampa attributi struct result
+        cout << "Conjugate Gradient solver: " << "\n";
+        cout << "converged: " << cg_result.converged << "\n";
+        cout << "iterations: " << cg_result.iterations << "\n";
+        cout << "execution time: " << cg_result.execution_seconds << "\n";
+        double cg_error = relative_error(x_exact, cg_result.solVector);
+        cout << "Conjugate Gradient solver error: " << cg_error << endl;
+        
+        // test opzionali su tutte le altre tols default
         cout << "Vuoi testare i solver anche con le tolleranze di default?" << "\n"; 
         char choice;
         cin >> choice;
         if (choice == 'y' || choice == 'Y') {
             for (double current_tol : tols) {
-                    cout << "Testing with tol = " << current_tol << " and maxIter = " << maxIter << "..." << endl;
-                    // istanziare e testare i solver con current_tol e maxIter, calcolare errori relativi
-                    JacobiSolver jacobi_solver(current_tol, maxIter);
-                    SolverResult jacobi_result = jacobi_solver.solve(coeff_mat, b);
-                    // stampa attributi struct result
-                    cout << "Jacobi solver: " << "\n";
-                    cout << "converged: " << jacobi_result.converged << "\n";
-                    cout << "iterations: " << jacobi_result.iterations << "\n";
-                    cout << "execution time: " << jacobi_result.execution_seconds << "\n";
-                    double jacobi_error = relative_error(x_exact, jacobi_result.solVector);
-                    cout << "Jacobi solver error: " << jacobi_error << endl;
+                cout << "Testing with tol = " << current_tol << " and maxIter = " << maxIter << "..." << endl;
+                // istanziare e testare i solver con current_tol e maxIter, calcolare errori relativi
+                JacobiSolver jacobi_solver(current_tol, maxIter);
+                SolverResult jacobi_result = jacobi_solver.solve(coeff_mat, b);
+                // stampa attributi struct result
+                cout << "Jacobi solver: " << "\n";
+                cout << "converged: " << jacobi_result.converged << "\n";
+                cout << "iterations: " << jacobi_result.iterations << "\n";
+                cout << "execution time: " << jacobi_result.execution_seconds << "\n";
+                double jacobi_error = relative_error(x_exact, jacobi_result.solVector);
+                cout << "Jacobi solver error: " << jacobi_error << endl;
 
-                    Gauss_SeidelSolver gs_solver(current_tol, maxIter);
-                    SolverResult gs_result = gs_solver.solve(coeff_mat, b);
-                    // stampa attributi struct result
-                    cout << "Gauss-Seidel solver: " << "\n";
-                    cout << "converged: " << gs_result.converged << "\n";
-                    cout << "iterations: " << gs_result.iterations << "\n";
-                    cout << "execution time: " << gs_result.execution_seconds << "\n";
-                    double gs_error = relative_error(x_exact, gs_result.solVector);
-                    cout << "Gauss-Seidel solver error: " << gs_error << endl;
+                Gauss_SeidelSolver gs_solver(current_tol, maxIter);
+                SolverResult gs_result = gs_solver.solve(coeff_mat, b);
+                // stampa attributi struct result
+                cout << "Gauss-Seidel solver: " << "\n";
+                cout << "converged: " << gs_result.converged << "\n";
+                cout << "iterations: " << gs_result.iterations << "\n";
+                cout << "execution time: " << gs_result.execution_seconds << "\n";
+                double gs_error = relative_error(x_exact, gs_result.solVector);
+                cout << "Gauss-Seidel solver error: " << gs_error << endl;
 
-                    SimpleGradientSolver sg_solver(current_tol, maxIter);
-                    SolverResult sg_result = sg_solver.solve(coeff_mat, b);      
-                    // stampa attributi struct result
-                    cout << "Gradient solver: " << "\n";
-                    cout << "converged: " << sg_result.converged << "\n";
-                    cout << "iterations: " << sg_result.iterations << "\n";
-                    cout << "execution time: " << sg_result.execution_seconds << "\n";
-                    double sg_error = relative_error(x_exact, sg_result.solVector);
-                    cout << "Simple Gradient solver error: " << sg_error << endl;
-                    
-                    ConjugateGradientSolver cg_solver(current_tol, maxIter);
-                    SolverResult cg_result = cg_solver.solve(coeff_mat, b);
-                    // stampa attributi struct result
-                    cout << "Conjugate Gradient solver: " << "\n";
-                    cout << "converged: " << cg_result.converged << "\n";
-                    cout << "iterations: " << cg_result.iterations << "\n";
-                    cout << "execution time: " << cg_result.execution_seconds << "\n";
-                    double cg_error = relative_error(x_exact, cg_result.solVector);
-                    cout << "Conjugate Gradient solver error: " << cg_error << endl;
+                SimpleGradientSolver sg_solver(current_tol, maxIter);
+                SolverResult sg_result = sg_solver.solve(coeff_mat, b);      
+                // stampa attributi struct result
+                cout << "Gradient solver: " << "\n";
+                cout << "converged: " << sg_result.converged << "\n";
+                cout << "iterations: " << sg_result.iterations << "\n";
+                cout << "execution time: " << sg_result.execution_seconds << "\n";
+                double sg_error = relative_error(x_exact, sg_result.solVector);
+                cout << "Simple Gradient solver error: " << sg_error << endl;
+                
+                ConjugateGradientSolver cg_solver(current_tol, maxIter);
+                SolverResult cg_result = cg_solver.solve(coeff_mat, b);
+                // stampa attributi struct result
+                cout << "Conjugate Gradient solver: " << "\n";
+                cout << "converged: " << cg_result.converged << "\n";
+                cout << "iterations: " << cg_result.iterations << "\n";
+                cout << "execution time: " << cg_result.execution_seconds << "\n";
+                double cg_error = relative_error(x_exact, cg_result.solVector);
+                cout << "Conjugate Gradient solver error: " << cg_error << endl;
 
-                    cout << "----------------------------------------" << endl;
+                cout << "----------------------------------------" << endl;
                 }
         } else {
             cout << "End execution without default test" << endl;

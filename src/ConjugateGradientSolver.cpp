@@ -13,17 +13,6 @@ SolverResult ConjugateGradientSolver::solve(
         throw std::invalid_argument("Coefficient matrix must be square");
     }
 
-    // verifica se la matrice è simmetrica e definita positiva tramite algoritmo di Cholesky
-    // TODO: in questo caso va bene usare l'implementazione fornita da Eigen essendo un metodo diretto, quindi non esplicitamente richiesto dalla traccia?
-    try {
-        Eigen::SimplicialLLT<Eigen::SparseMatrix<double>> chol(A);
-        if(chol.info() != Eigen::Success)
-            throw std::runtime_error("Matrix is not symmetric or positive definite");
-    } catch (const std::bad_alloc&) {
-        throw std::runtime_error("Not enough memory for Cholesky factorization");
-    }
-
-    
 
     ///// INIT strutture e var /////
     const int n = static_cast<int>(b.size());           // Dimensione del sistema

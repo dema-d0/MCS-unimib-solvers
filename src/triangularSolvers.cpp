@@ -2,15 +2,15 @@
 
 Eigen::VectorXd lowerTriang(const Eigen::SparseMatrix<double>& L, const Eigen::VectorXd& b){
 
-    unsigned int n = b.size();
+    const int n = static_cast<int>(b.size());
     Eigen::VectorXd x(n);   // inizializzo vettore di dimensione n
 
     x(0) = b(0) / L.coeff(0, 0);
-    for(unsigned int j = 1; j < n; ++j){
+    for(int j = 1; j < n; ++j){
 
         double sum = 0;
 
-        for(unsigned int k = 0; k < j; ++k)
+        for(int k = 0; k < j; ++k)
             sum += (L.coeff(j, k) / L.coeff(j, j)) * x(k);
 
         x(j) = (b(j) / L.coeff(j, j)) - sum;
@@ -30,7 +30,7 @@ Eigen::VectorXd upperTriang(const Eigen::SparseMatrix<double>& U, const Eigen::V
         
         double sum = 0;
 
-        for(unsigned int k = j+1; k < n; ++k)
+        for(int k = j+1; k < n; ++k)
             sum += (U.coeff(j, k) / U.coeff(j, j)) * x(k);
 
         x(j) = (b(j) / U.coeff(j, j)) - sum;

@@ -11,15 +11,6 @@ SolverResult SimpleGradientSolver::solve(const Eigen::SparseMatrix<double>& A,
         throw std::invalid_argument("Coefficient matrix must be square");
     }
 
-    // verifica se la matrice è simmetrica e definita positiva tramite algoritmo di Cholesky
-    try {
-        Eigen::SimplicialLLT<Eigen::SparseMatrix<double>> chol(A);
-        if(chol.info() != Eigen::Success)
-            throw std::runtime_error("Matrix is not symmetric or positive definite");
-    } catch (const std::bad_alloc&) {
-        throw std::runtime_error("Not enough memory for Cholesky factorization");
-    }
-
     // inizializzazione size del vettore termini noti
     const int n = static_cast<int>(b.size());
     // inizializzazione x0: vettore di soli zeri
