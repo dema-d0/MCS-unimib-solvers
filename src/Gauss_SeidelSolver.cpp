@@ -14,7 +14,7 @@ SolverResult Gauss_SeidelSolver::solve(
         throw std::invalid_argument("Coefficient matrix must be square");
     }
 
-    const unsigned int n = static_cast<unsigned int>(b.size());
+    const int n = static_cast<unsigned int>(b.size());
 
     // matrice di input viene scomposta in matrice diagonale D,
     // triangolare inferiore L e triangolare superiore U
