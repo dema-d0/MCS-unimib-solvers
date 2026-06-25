@@ -23,8 +23,7 @@ SolverResult Gauss_SeidelSolver::solve(
     Eigen::SparseMatrix<double> U(n, n);
     // inizializzate A, D, L, U
     
-    // --> fill x costruire i sistemi triangolari da risolvere in ogni iterazione
-    // --- costruzione D, L, U con triplets ---
+    // --- fill D, L, U con triplets ---
     // Scorre solo gli elementi non-zero di A grazie ad InnerIterator,
     // li accumula in liste, poi costruisce le tre matrici in un colpo solo.
     // mantiene la struttura sparsa della matrice.
