@@ -51,6 +51,13 @@ const Eigen::SparseMatrix<double> getSparseMatrix(const string& filePath) {
         if(token != "coordinate"){
             throw runtime_error("Matrix in file is not sparse");
         }
+        // 4° token - data type (real, complex, integer, pattern) — skip
+        iss >> token;
+        // 5° token - symmetry (general, symmetric)
+        bool isSymmetric = false;
+        if(iss >> token){
+            isSymmetric = (token == "symmetric");
+        }
         //// fine check header ////
 
         // skip comment lines (start %)
@@ -66,8 +73,9 @@ const Eigen::SparseMatrix<double> getSparseMatrix(const string& filePath) {
             // (prima riga non commento dopo header)
             inputMatrix >> rows >> columns >> entries;
             // riserva posti nel vettore per ogni elemento !=0
-            triplets.reserve(entries);
-            // riempie la matrice 
+            // se symmetric, ogni entry off-diagonal genera 2 triplets
+            triplets.reserve(isSymmetric ? 2 * entries : entries);
+            // riempie la matrice
             for (int entry = 0; entry < entries; entry++){    // scorre tutte le entrate specificate
                 int i;       // indice riga el
                 int j;       // indice colonna el
@@ -78,6 +86,10 @@ const Eigen::SparseMatrix<double> getSparseMatrix(const string& filePath) {
                 // INDICI MTX: 1-based --> file .mtx start da (1,1):
                 // serve diminuire di 1 gli indici --> converte in 0-based
                 triplets.push_back(Eigen::Triplet<double>((i-1),(j-1), data));
+                // formato symmetric: specchia l'entry (i,j) in (j,i)
+                if(isSymmetric && i != j){
+                    triplets.push_back(Eigen::Triplet<double>((j-1),(i-1), data));
+                }
             }
             // chiude reader file
             inputMatrix.close();
