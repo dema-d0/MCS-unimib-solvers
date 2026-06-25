@@ -133,8 +133,9 @@ int main(int argc, char *argv[]){
             Eigen::SimplicialLLT<Eigen::SparseMatrix<double>> chol(coeff_mat);
             if(chol.info() != Eigen::Success)
                 throw runtime_error("Matrix is not symmetric or positive definite");
-        } catch (const bad_alloc&) {
-            throw runtime_error("Not enough memory for Cholesky factorization");
+        } catch (const exception& e) {
+            cerr << "Error: " << e.what() << "\n";
+            return 1;
         }
 
         // costruisco il vettore soluzione esatta
