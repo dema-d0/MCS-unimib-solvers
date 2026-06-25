@@ -93,6 +93,7 @@ void test(double tol, int maxIter,
         const Eigen::VectorXd& x_exact){
         
         ///// da qui istanziare vari solver e result, 
+        cout << boolalpha; // stampa "true/false" invece che "1/0" 
         cout << "Testing with tol = " << tol << " and maxIter = " << maxIter << "..." << endl;
         // istanziare e testare i solver con tol e maxIter, calcolare errori relativi
         JacobiSolver jacobi_solver(tol, maxIter);
