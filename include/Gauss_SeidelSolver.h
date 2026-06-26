@@ -21,7 +21,7 @@ public:
     SolverResult solve(const Eigen::SparseMatrix<double>& A,
                        const Eigen::VectorXd&             b) const override;
 
-    std::string name() const override { return "Gauß-Seidel"; }
+    std::string name() const override { return "Gauss-Seidel"; }
 };
 
 #endif
