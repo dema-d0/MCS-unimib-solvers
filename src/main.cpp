@@ -277,7 +277,7 @@ int main(int argc, char *argv[]) {
     // arr tolleranze x progetto
     const double tols[] = {1e-4, 1e-6, 1e-8, 1e-10};
     // crea file da passare a testCSV (se esiste sovrascrive)
-    ofstream csv("results.csv");
+    ofstream csv("../results/results.csv");
     // scrive prima riga - nomi colonne
     csv << "matrix,solver,tol,converged,iterations,time,error\n";
     // matrices[m] e names[m]
