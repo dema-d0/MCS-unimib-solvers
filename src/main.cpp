@@ -256,7 +256,7 @@ int main(int argc, char *argv[]) {
     }
 
     // malformed input
-  } else if (argc < 3 || argc > 4) {
+  } else if ((argc < 3 && string(argv[1]) != "--csv") || argc > 4) {
     cout << "Usage: " << argv[0]
          << " <file.mtx> <tolleranza> <maxIter [opzionale - default = 20000]>"
          << endl;
