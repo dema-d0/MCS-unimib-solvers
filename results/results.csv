@@ -1,0 +1,65 @@
+matrix,solver,tol,converged,iterations,time,error
+spa1,Jacobi,0.0001,1,115,0.0185562,0.00177128
+spa1,Gauß-Seidel,0.0001,1,9,0.205533,0.0182059
+spa1,Gradiente semplice,0.0001,1,143,0.0535078,0.0345747
+spa1,Conjugate Gradient,0.0001,1,49,0.0186483,0.0207898
+spa1,Jacobi,1e-06,1,181,0.0228472,1.79793e-05
+spa1,Gauß-Seidel,1e-06,1,17,0.376346,0.000129969
+spa1,Gradiente semplice,1e-06,1,3577,1.33767,0.000968046
+spa1,Conjugate Gradient,1e-06,1,134,0.0504788,2.55291e-05
+spa1,Jacobi,1e-08,1,247,0.0311645,1.82498e-07
+spa1,Gauß-Seidel,1e-08,1,24,0.530081,1.70973e-06
+spa1,Gradiente semplice,1e-08,1,8233,3.08515,9.81636e-06
+spa1,Conjugate Gradient,1e-08,1,177,0.0664112,1.31986e-07
+spa1,Jacobi,1e-10,1,313,0.0391254,1.85244e-09
+spa1,Gauß-Seidel,1e-10,1,31,0.693861,2.24809e-08
+spa1,Gradiente semplice,1e-10,1,12919,4.8365,9.82039e-08
+spa1,Conjugate Gradient,1e-10,1,200,0.0755576,1.21758e-09
+spa2,Jacobi,0.0001,1,36,0.0770568,0.00176625
+spa2,Gauß-Seidel,0.0001,1,5,1.31716,0.0025989
+spa2,Gradiente semplice,0.0001,1,161,0.842586,0.0181296
+spa2,Conjugate Gradient,0.0001,1,42,0.234968,0.00982113
+spa2,Jacobi,1e-06,1,57,0.117881,1.66676e-05
+spa2,Gauß-Seidel,1e-06,1,8,2.0809,5.14164e-05
+spa2,Gradiente semplice,1e-06,1,1949,10.3539,0.000669423
+spa2,Conjugate Gradient,1e-06,1,122,0.642735,0.000119798
+spa2,Jacobi,1e-08,1,78,0.151533,1.57287e-07
+spa2,Gauß-Seidel,1e-08,1,12,3.10774,2.79432e-07
+spa2,Gradiente semplice,1e-08,1,5087,27.1358,6.86524e-06
+spa2,Conjugate Gradient,1e-08,1,196,1.0291,5.58666e-07
+spa2,Jacobi,1e-10,1,99,0.190679,1.48427e-09
+spa2,Gauß-Seidel,1e-10,1,15,3.89978,5.57074e-09
+spa2,Gradiente semplice,1e-10,1,8285,44.1487,6.93781e-08
+spa2,Conjugate Gradient,1e-10,1,240,1.28343,5.32423e-09
+vem1,Jacobi,0.0001,1,1314,0.0167614,0.00354038
+vem1,Gauß-Seidel,0.0001,1,659,4.51235,0.00350697
+vem1,Gradiente semplice,0.0001,1,890,0.0321749,0.00270457
+vem1,Conjugate Gradient,0.0001,1,38,0.00146044,4.08279e-05
+vem1,Jacobi,1e-06,1,2433,0.030529,3.54007e-05
+vem1,Gauß-Seidel,1e-06,1,1218,8.3172,3.5267e-05
+vem1,Gradiente semplice,1e-06,1,1612,0.0580867,2.71334e-05
+vem1,Conjugate Gradient,1e-06,1,45,0.00173706,3.73234e-07
+vem1,Jacobi,1e-08,1,3552,0.0445626,3.53977e-07
+vem1,Gauß-Seidel,1e-08,1,1778,12.1685,3.51746e-07
+vem1,Gradiente semplice,1e-08,1,2336,0.0840978,2.69534e-07
+vem1,Conjugate Gradient,1e-08,1,53,0.00204017,2.83187e-09
+vem1,Jacobi,1e-10,1,4671,0.0585476,3.53946e-09
+vem1,Gauß-Seidel,1e-10,1,2338,15.9601,3.50824e-09
+vem1,Gradiente semplice,1e-10,1,3058,0.110364,2.71317e-09
+vem1,Conjugate Gradient,1e-10,1,59,0.00227002,2.19175e-11
+vem2,Jacobi,0.0001,1,1927,0.0389149,0.00496846
+vem2,Gauß-Seidel,0.0001,1,965,15.1988,0.00495119
+vem2,Gradiente semplice,0.0001,1,1308,0.0779489,0.00381193
+vem2,Conjugate Gradient,0.0001,1,47,0.00289289,5.72902e-05
+vem2,Jacobi,1e-06,1,3676,0.0738011,4.96703e-05
+vem2,Gauß-Seidel,1e-06,1,1840,29.0503,4.94176e-05
+vem2,Gradiente semplice,1e-06,1,2438,0.145287,3.79142e-05
+vem2,Conjugate Gradient,1e-06,1,56,0.00346874,4.743e-07
+vem2,Jacobi,1e-08,1,5425,0.108941,4.96561e-07
+vem2,Gauß-Seidel,1e-08,1,2714,42.8117,4.95837e-07
+vem2,Gradiente semplice,1e-08,1,3566,0.212371,3.80985e-07
+vem2,Conjugate Gradient,1e-08,1,66,0.00404647,4.29998e-09
+vem2,Jacobi,1e-10,1,7174,0.143763,4.96419e-09
+vem2,Gauß-Seidel,1e-10,1,3589,56.626,4.94891e-09
+vem2,Gradiente semplice,1e-10,1,4696,0.281177,3.79877e-09
+vem2,Conjugate Gradient,1e-10,1,74,0.00453478,2.24763e-11
