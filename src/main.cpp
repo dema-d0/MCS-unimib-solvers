@@ -124,6 +124,8 @@ void testCSV(ofstream &csv, const string &matrixName, double tol, int maxIter,
     delete solver;
   }
 }
+
+
 /**
  * @brief esegue i 4 solver sulla matrice data e stampa i risultati
  * 
@@ -182,6 +184,7 @@ void test(double tol, int maxIter, const Eigen::VectorXd &b,
   double cg_error = relative_error(x_exact, cg_result.solVector);
   cout << "Conjugate Gradient solver error: " << cg_error << endl;
 }
+
 
 int main(int argc, char *argv[]) {
   double tol = 1e-6;    // default tol = 1e-6
@@ -256,7 +259,11 @@ int main(int argc, char *argv[]) {
     }
 
     // malformed input
-  } else if ((argc < 3 && string(argv[1]) != "--csv") || argc > 4) {
+  } else if (argc < 3 || argc > 4) {
+    // se argc == 2 e argv[1] == --csv modalità csv
+    if(argc == 2 && string(argv[1]) != "--csv"){
+      cerr << "Error: invalid argument. Use --csv for CSV mode." << endl;
+    }
     cout << "Usage: " << argv[0]
          << " <file.mtx> <tolleranza> <maxIter [opzionale - default = 20000]>"
          << endl;

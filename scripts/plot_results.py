@@ -8,6 +8,8 @@ CSV_PATH = REPO_ROOT / "build" / "results.csv"
 OUT_DIR = REPO_ROOT / "results"
 OUT_DIR.mkdir(exist_ok=True)
 
+# TODO: ordinate + capillari sul grafico per leggibilità (vedi screnn call discord)
+
 rows = []
 with open(CSV_PATH) as f:
     for row in csv.DictReader(f):
