@@ -3,7 +3,7 @@ from pathlib import Path
 import matplotlib.pyplot as plt
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-CSV_PATH = REPO_ROOT / "build" / "results.csv"
+CSV_PATH = REPO_ROOT / "results" / "results.csv"
 OUT_DIR = REPO_ROOT / "results"
 OUT_DIR.mkdir(exist_ok=True)
 
@@ -18,11 +18,11 @@ with open(CSV_PATH) as f:
 
 matrices = list(dict.fromkeys(r["matrix"] for r in rows))
 solvers = list(dict.fromkeys(r["solver"] for r in rows))
-colors = {"Jacobi": "#1f77b4", "Gauß-Seidel": "#ff7f0e",
+colors = {"Jacobi": "#1f77b4", "Gauss-Seidel": "#ff7f0e",
           "Gradiente semplice": "#2ca02c", "Conjugate Gradient": "#d62728"}
-markers = {"Jacobi": "o", "Gauß-Seidel": "s",
+markers = {"Jacobi": "o", "Gauss-Seidel": "s",
            "Gradiente semplice": "^", "Conjugate Gradient": "D"}
-linestyles = {"Jacobi": "-", "Gauß-Seidel": "--",
+linestyles = {"Jacobi": "-", "Gauss-Seidel": "--",
               "Gradiente semplice": "-.", "Conjugate Gradient": ":"}
 
 metrics = [
