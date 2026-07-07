@@ -259,11 +259,7 @@ int main(int argc, char *argv[]) {
     }
 
     // malformed input
-  } else if (argc < 3 || argc > 4) {
-    // se argc == 2 e argv[1] == --csv modalità csv
-    if(argc == 2 && string(argv[1]) != "--csv"){
-      cerr << "Error: invalid argument. Use --csv for CSV mode." << endl;
-    }
+  } else if ((argc < 3 && string(argv[1]) != "--csv") || argc > 4) {
     cout << "Usage: " << argv[0]
          << " <file.mtx> <tolleranza> <maxIter [opzionale - default = 20000]>"
          << endl;

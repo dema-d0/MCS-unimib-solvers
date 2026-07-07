@@ -49,8 +49,11 @@ SolverResult Gauss_SeidelSolver::solve(
     L.setFromTriplets(tripletsL.begin(), tripletsL.end());
     U.setFromTriplets(tripletsU.begin(), tripletsU.end());
     
+    // calcolo D+L una sola volta, non cambiano tra iterazioni
+    const Eigen::SparseMatrix<double> DpL = D + L;
+
     // inizializziamo x0: vettore di soli zeri
-    Eigen::VectorXd x = Eigen::VectorXd::Zero(n); 
+    Eigen::VectorXd x = Eigen::VectorXd::Zero(n);
 
     SolverResult result;
 
@@ -66,9 +69,9 @@ SolverResult Gauss_SeidelSolver::solve(
             result.solVector = x;
             break;
         }
-        // update soluzione: risolve il sistema triangolare inferiore 
+        // update soluzione: risolve il sistema triangolare inferiore
         // x_new t.c.; (D+L) x_new = b - Ux
-        Eigen::VectorXd x_new = lowerTriang(D + L, b - U * x);
+        Eigen::VectorXd x_new = lowerTriang(DpL, b - U * x);
         ++iter;
 
         // condizione di arresto sulla norma: ||Ax^(k) - b|| / ||b|| < tol
