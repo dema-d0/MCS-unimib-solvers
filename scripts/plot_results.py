@@ -8,8 +8,6 @@ CSV_PATH = REPO_ROOT / "build" / "results.csv"
 OUT_DIR = REPO_ROOT / "results"
 OUT_DIR.mkdir(exist_ok=True)
 
-# TODO: ordinate + capillari sul grafico per leggibilità (vedi screnn call discord)
-
 rows = []
 with open(CSV_PATH) as f:
     for row in csv.DictReader(f):
@@ -25,6 +23,8 @@ colors = {"Jacobi": "#1f77b4", "Gauß-Seidel": "#ff7f0e",
           "Gradiente semplice": "#2ca02c", "Conjugate Gradient": "#d62728"}
 markers = {"Jacobi": "o", "Gauß-Seidel": "s",
            "Gradiente semplice": "^", "Conjugate Gradient": "D"}
+linestyles = {"Jacobi": "-", "Gauß-Seidel": "--",
+              "Gradiente semplice": "-.", "Conjugate Gradient": ":"}
 
 metrics = [
     ("iterations", "Iterazioni"),
@@ -33,7 +33,7 @@ metrics = [
 ]
 
 for metric, ylabel in metrics:
-    fig, axes = plt.subplots(1, 4, figsize=(18, 4.5), sharey=False)
+    fig, axes = plt.subplots(1, 4, figsize=(18, 4.5), sharey=True)
     fig.suptitle(f"{ylabel} vs Tolleranza", fontsize=14, fontweight="bold")
 
     for ax, mat in zip(axes, matrices):
@@ -43,7 +43,8 @@ for metric, ylabel in metrics:
                 key=lambda r: r["tol"],
             )
             ax.plot([p["tol"] for p in pts], [p[metric] for p in pts],
-                    marker=markers[solver], color=colors[solver],
+                    marker=markers.get(solver, "o"), color=colors.get(solver),
+                    linestyle=linestyles.get(solver, "-"),
                     label=solver, linewidth=1.8, markersize=7)
 
         ax.set_xscale("log")
